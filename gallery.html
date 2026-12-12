@@ -2,36 +2,148 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>gallery</title>
+  <title>活動写真ギャラリー - ボーイスカウト新居浜第2団スカウトクラブ</title>
+  <style>
+    header, footer {
+      background-color: #f0f0f0;
+      padding: 1em;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 1em;
+      text-decoration: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+      text-align: center;
+    }
+    /* タグボタンのスタイル */
+    .filter-buttons {
+      margin: 20px 0 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      font-size: 1rem;
+      border: 2px solid #2b6cb0;
+      background-color: #ffffff;
+      color: #2b6cb0;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover {
+      background-color: #ebf8ff;
+    }
+    .filter-btn.active {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    /* ギャラリー写真のスタイル */
+    .gallery-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    .photo-item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #fafafa;
+      max-width: 530px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .photo-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .photo-item p {
+      margin: 10px 0 0;
+      font-weight: bold;
+      color: #333;
+    }
+    /* 非表示にするためのクラス */
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 <header>
   <h1>ボーイスカウト新居浜第2団スカウトクラブ</h1>
-    <nav>
-      <a href="index.html">トップページ</a> |
-      <a href="club.html">クラブ紹介</a> |
-      <a href="activities.html">年間行事予定</a> |
-      <a href="gallery.html">活動写真</a> |
-      <a href="newsletter.html">クラブだより</a> |
-      <a href="members.html">メンバー</a> |
-      <a href="contact.html">お問い合わせ</a>
-    </nav>
+  <nav>
+    <a href="index.html">トップページ</a> |
+    <a href="club.html">クラブ紹介</a> |
+    <a href="activities.html">年間行事予定</a> |
+    <a href="gallery.html">活動写真</a> |
+    <a href="newsletter.html">クラブだより</a> |
+    <a href="members.html">メンバー</a> |
+    <a href="contact.html">お問い合わせ</a>
+  </nav>
 </header>
 
 <main>
   <h1>活動写真ギャラリー</h1>
   <p>スカウトクラブの活動の様子をご覧ください。</p>
-  <div>
-    <img src="images/1746847381516.jpg" alt="交通安全活動" width="500"><br>
-    <p>交通安全運動への参加</p>
-    <img src="images/1746847416677.jpg" alt="清掃活動" width="500"><br>
-    <p>市内清掃活動</p>
-    <img src="images/1746847628276.jpg" alt="街頭啓発活動" width="500"><br>
-    <p>飲酒運転防止の啓発活動</p>
+
+  <!-- ▼ タグ切り替えボタン ▼ -->
+  <div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterPhotos('all', this)">すべて</button>
+    <button class="filter-btn" onclick="filterPhotos('traffic', this)">交通安全活動</button>
+    <button class="filter-btn" onclick="filterPhotos('cleanup', this)">清掃活動</button>
+    <button class="filter-btn" onclick="filterPhotos('awareness', this)">街頭啓発活動</button>
+  </div>
+
+  <!-- ▼ 写真一覧 ▼ -->
+  <div class="gallery-container">
+    <div class="photo-item" data-tag="traffic">
+      <img src="images/1746847381516.jpg" alt="交通安全活動" width="500">
+      <p>交通安全運動への参加</p>
+    </div>
+
+    <div class="photo-item" data-tag="cleanup">
+      <img src="images/1746847416677.jpg" alt="清掃活動" width="500">
+      <p>市内清掃活動</p>
+    </div>
+
+    <div class="photo-item" data-tag="awareness">
+      <img src="images/1746847628276.jpg" alt="街頭啓発活動" width="500">
+      <p>飲酒運転防止の啓発活動</p>
+    </div>
   </div>
 </main>
+
 <footer>
   <p>&copy; 2025 ボーイスカウト新居浜第2団スカウトクラブ</p>
 </footer>
+
+<!-- ▼ クリック切り替え用のプログラム ▼ -->
+<script>
+  function filterPhotos(tag, clickedBtn) {
+    // 1. ボタンの選択状態（色）を切り替え
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    clickedBtn.classList.add('active');
+
+    // 2. 写真の表示・非表示を切り替え
+    const items = document.querySelectorAll('.photo-item');
+    items.forEach(item => {
+      if (tag === 'all' || item.getAttribute('data-tag') === tag) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  }
+</script>
 </body>
 </html>
